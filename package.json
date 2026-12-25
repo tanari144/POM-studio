@@ -1,6 +1,6 @@
 {
   "name": "pom-studio",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "First-Principles Michel-Lévy & Banded Spherulite POM Studio: a single-file, offline polarised-light microscopy simulator.",
   "author": "Shyam Sundar Pratap Tanari",

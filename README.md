@@ -7,7 +7,7 @@
 [![Open the tool](https://img.shields.io/badge/Open%20the%20tool-live%20in%20your%20browser-141414?style=for-the-badge)](https://tanari144.github.io/POM-studio/)
 
 [![Licence: CC0 1.0](https://img.shields.io/badge/licence-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
-![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-blue.svg)
+![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-blue.svg)
 ![No install needed](https://img.shields.io/badge/install-none-brightgreen.svg)
 
 Designed, developed and maintained by **Shyam Sundar Pratap Tanari**
@@ -114,7 +114,7 @@ The tool's permanent address is **https://tanari144.github.io/POM-studio/**. Old
 
 If this tool helps your work, a citation is appreciated (it is not required):
 
-> Tanari, S. S. P. (2026). *First-Principles Michel-Lévy & Banded Spherulite POM Studio* (Version 2.2.0) [Software].
+> Tanari, S. S. P. (2026). *First-Principles Michel-Lévy & Banded Spherulite POM Studio* (Version 2.2.1) [Software]. https://tanari144.github.io/POM-studio/
 
 Please also cite the colour model:
 

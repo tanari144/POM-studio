@@ -1,7 +1,7 @@
 export const APP_META = {
   title: 'First-Principles Michel-Lévy & Banded Spherulite POM Studio',
   shortTitle: 'Michel-Lévy & Spherulite POM Studio',
-  version: '2.2.1',
+  version: '2.3.0',
   year: 2026,
   author: 'Shyam Sundar Pratap Tanari',
   authorCitation: 'Tanari, S. S. P.',

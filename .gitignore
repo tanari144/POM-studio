@@ -9,3 +9,6 @@ dist/
 test-results/
 playwright-report/
 coverage/
+
+# Local screenshot baselines (platform-specific; see tests/visual/visual.spec.ts)
+tests/visual/__screenshots__/

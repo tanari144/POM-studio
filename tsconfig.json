@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2018",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react",
@@ -9,7 +13,14 @@
     "noEmit": true,
     "isolatedModules": true,
     "allowSyntheticDefaultImports": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "resolveJsonModule": true
   },
-  "include": ["src", "first_principles_michel_levy_spherulite_pom_studio.tsx"]
+  "include": [
+    "src",
+    "tests",
+    "scripts",
+    "*.config.ts",
+    "first_principles_michel_levy_spherulite_pom_studio.tsx"
+  ]
 }

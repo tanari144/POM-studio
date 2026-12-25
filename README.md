@@ -7,7 +7,7 @@
 [![Open the tool](https://img.shields.io/badge/Open%20the%20tool-live%20in%20your%20browser-141414?style=for-the-badge)](https://pratap144.github.io/POM-studio-by-sundar/pom_studio_by_sundar.html)
 
 [![Licence: CC0 1.0](https://img.shields.io/badge/licence-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
-![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-blue.svg)
+![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-blue.svg)
 ![No install needed](https://img.shields.io/badge/install-none-brightgreen.svg)
 
 Designed, developed and maintained by **Sundar Tanari**
@@ -37,10 +37,13 @@ Every colour you see is calculated from the physics, following [Sørensen (2013)
 |---|---|
 | **Charts** | Calculated **Michel-Lévy** chart (colour against path difference and thickness) and **Raith–Sørensen** chart (colour against birefringence and thickness). Hover to read values, click to select, and see the colours you should observe with a compensator plate inserted. |
 | **Spherulite POM** | Simulates a **banded spherulite** between crossed polars: optical sign, lamellar twist, thickness profile, and first-order red or quarter-wave plates, with a probe and radial profile. Compare plate orientations side by side. |
+| **Single crystal** | A grain on a **rotating stage** next to its **conoscopic interference figure**, both calculated from the crystal's refractive indices. Read extinction (parallel, symmetrical or inclined) and the extinction angle, test the **sign of elongation**, and read the **optic sign and 2V** from uniaxial and biaxial figures with the plate inserted. |
 | **Colour → Γ** | Load a micrograph, click a grain, and get **ranked candidate path differences**. A second observation with the plate inserted resolves which interference order the colour belongs to. |
 | **Methods & code** | The equations, limitations and citation, plus **Python and MATLAB scripts** that reproduce your figures offline. |
 
 ![Spherulite tab: presets and a simulated banded spherulite with a 530 nm plate](screenshot-spherulite.png)
+
+![Single crystal tab: a muscovite flake on the stage and its negative acute-bisectrix figure with a 530 nm plate](screenshot-crystal.png)
 
 ### Specimen library
 
@@ -55,6 +58,10 @@ Values are nominal handbook figures near 589 nm. Natural minerals vary with comp
 ### Spherulite presets
 
 Polyethylene (sign-reversing bands), PLLA, PHB, PEO and chalcedony fibres. These are **illustrative starting points**; real birefringence and thickness depend on your material and how it crystallised.
+
+### Single-crystal presets
+
+Uniaxial: calcite (cleavage rhomb and basal section), quartz (prism and basal sections), sapphire c-plane window, rutile, zircon, apatite, ice Ih. Biaxial: muscovite cleavage flake (Bxa), aragonite (Bxa, small 2V), barite (Bxa, positive), gypsum (010) flake (the first-order red plate itself), olivine (optic-axis and maximum-birefringence sections). Isotropic: fluorite. Indices are nominal values near 589 nm.
 
 ### Exports
 
@@ -80,11 +87,20 @@ T = (1 − u²) sin²(πΓp/λ) + ½u(u + 1) sin²(π(Γp + Γ)/λ) + ½u(u − 
 
 In a spherulite the slow axis is radial or tangential, so `u = ±sin 2θ` at azimuth θ. Three spectra per radius therefore give the whole image, including the dark or tinted cross. Banding is modelled as lamellae twisting about the radius: `Δn(r) = s · [Δn_edge · sin²ψ + Δn_flat · cos²ψ]`, with `ψ = πr/P + ψ₀`.
 
+For single crystals, the two vibration directions and indices for any direction of light are the axes of the indicatrix section normal to it, found exactly as the eigenvectors of the 2 × 2 matrix of 1/n² in that plane. In the conoscope, radius ρ maps to `sin θ = NA · ρ` in air, and
+
+```
+Γ = 1000 · d · [√(n′s² − sin²θ) − √(n′f² − sin²θ)],     tan² Vz = (1/nα² − 1/nβ²) / (1/nβ² − 1/nγ²),     sin E = nβ sin V
+```
+
+The engine was checked against full Jones calculus and the analytic extraordinary index of uniaxial crystals.
+
 ## Limitations
 
 - Absorption and pleochroism (for example biotite and tourmaline) are not modelled; real colours are darker or tinted.
 - Compensator plates are treated as dispersion-free.
 - Spherulites are idealised: radially symmetric, with fibrils in the section plane, and no tilt or overlap.
+- Single crystals: optical activity (for example in thick basal quartz plates), dispersion of the optic axes and absorption are not modelled.
 - Screens differ. The colours are exact only on a calibrated display.
 - This is a teaching and interpretation aid, not a substitute for a calibrated Berek or Sénarmont compensator when retardation must be measured quantitatively.
 
@@ -96,7 +112,7 @@ The whole tool is a single file, [`pom_studio_by_sundar.html`](pom_studio_by_sun
 
 If this tool helps your work, a citation is appreciated (it is not required):
 
-> Tanari, S. (2026). *First-Principles Michel-Lévy & Banded Spherulite POM Studio* (Version 2.1.0) [Software].
+> Tanari, S. (2026). *First-Principles Michel-Lévy & Banded Spherulite POM Studio* (Version 2.2.0) [Software].
 
 Please also cite the colour model:
 

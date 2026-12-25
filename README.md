@@ -120,6 +120,7 @@ npm run build        # rebuild index.html from src/
 npm test             # golden values, physics reference checks, metadata consistency
 npm run test:e2e     # browser tests of the built page (first time: npx playwright install chromium)
 npm run check        # all of the above, plus the type check
+npm run test:figures # on a branch: every figure and colour swatch must match the live version on main
 ```
 
 | Folder | Contents |
@@ -133,7 +134,7 @@ npm run check        # all of the above, plus the type check
 | `src/index.html` | page template: title, search-engine tags, licence notices |
 | `tests/` | unit tests (Vitest) and browser tests (Playwright) |
 
-The golden-value test compares every calculated colour, order and crystal-optics value with the verified v2.2.0 engine: every colour and text must be identical and every number must agree to 10 significant digits, so a change that alters any of them fails it. GitHub Actions runs the same checks on every push.
+The golden-value test compares every calculated colour, order and crystal-optics value with the verified v2.2.0 engine: every colour and text must be identical and every number must agree to 10 significant digits, so a change that alters any of them fails it. For changes to the look of the page, `npm run test:figures` compares every canvas and colour swatch, on every tab and preset, in both themes and at desktop and phone widths, with the version on `main`; a redesign must report 0 differences. GitHub Actions runs the other checks on every push.
 
 ## Cite
 

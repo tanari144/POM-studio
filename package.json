@@ -21,7 +21,8 @@
     "test:e2e": "playwright test tests/e2e",
     "test:visual": "POM_VISUAL=1 playwright test tests/visual",
     "test:visual:update": "POM_VISUAL=1 playwright test tests/visual --update-snapshots",
-    "check": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+    "check": "npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "test:figures": "mkdir -p dist && git show main:index.html > dist/reference.html && node tests/e2e/figures-unchanged.mjs dist/reference.html index.html"
   },
   "dependencies": {
     "lucide-react": "0.383.0",

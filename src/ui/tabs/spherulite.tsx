@@ -69,9 +69,9 @@ export function spheruliteMain(s: Studio) {
   return (
     <>
       <div className="pom-row" style={{ marginTop: 16 }}>
-        <h3 className="pom-h">
-          Presets <Info id="preset" />
-        </h3>
+        <div className="pom-h">
+          <h3>Presets</h3> <Info id="preset" />
+        </div>
       </div>
       <div className="pom-strip">
         {SPHERULITE_PRESETS.map((p, i) => (
@@ -90,9 +90,9 @@ export function spheruliteMain(s: Studio) {
       </div>
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          Simulated image <Info id="probe" />
-        </h3>
+        <div className="pom-h">
+          <h3>Simulated image</h3> <Info id="probe" />
+        </div>
         <div className="pom-tools">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
             <Choice
@@ -144,9 +144,9 @@ export function spheruliteMain(s: Studio) {
       </div>
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          Radial profile <Info id="radial" />
-        </h3>
+        <div className="pom-h">
+          <h3>Radial profile</h3> <Info id="radial" />
+        </div>
         <div className="pom-tools">
           <Btn onClick={exportRadialPNG}>
             <Download size={14} aria-hidden /> PNG

@@ -95,6 +95,7 @@ export function useStudio() {
   // ---- matcher
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [imgName, setImgName] = useState('');
+  const [imgError, setImgError] = useState('');
   const [obsA, setObsA] = useState<Vec3 | null>(null);
   const [obsB, setObsB] = useState<Vec3 | null>(null);
   const [slot, setSlot] = useState<'A' | 'B'>('A');
@@ -327,10 +328,20 @@ export function useStudio() {
   );
 
   const loadImageFile = (file: File | undefined | null) => {
-    if (!file || !file.type.startsWith('image/')) return;
+    if (!file) return;
+    const cannotOpen = `Couldn’t open “${file.name}”: this browser can’t read that file as an image. Save the micrograph as JPEG or PNG and load it again.`;
+    if (!file.type.startsWith('image/')) {
+      setImgError(cannotOpen);
+      return;
+    }
     const url = URL.createObjectURL(file);
     const im = new Image();
+    im.onerror = () => {
+      URL.revokeObjectURL(url);
+      setImgError(cannotOpen);
+    };
     im.onload = () => {
+      setImgError('');
       const off = document.createElement('canvas');
       off.width = im.naturalWidth;
       off.height = im.naturalHeight;
@@ -763,7 +774,7 @@ export function useStudio() {
     setMaxG, maxD, setMaxD, maxDn, setMaxDn, selG, setSelG, selD, setSelD, compMode, setCompMode, customPlate,
     setCustomPlate, showIso, setShowIso, showOrders, setShowOrders, show30, setShow30, minerals, setMinerals,
     sph, setSph, updSph, sphPlateMode, setSphPlateMode, sphCustomPlate, setSphCustomPlate, plateSign,
-    setPlateSign, triplet, setTriplet, probeR, setProbeR, probeAz, setProbeAz, img, setImg, imgName,
+    setPlateSign, triplet, setTriplet, probeR, setProbeR, probeAz, setProbeAz, img, setImg, imgName, imgError,
     setImgName, obsA, setObsA, obsB, setObsB, slot, setSlot, sampleRad, setSampleRad, marks, setMarks,
     matchPlateMode, setMatchPlateMode, matchMax, setMatchMax, kL, setKL, knownMode, setKnownMode, knownD,
     setKnownD, knownDn, setKnownDn, imgCanvasRef, imgDataRef, xtal, setXtal, updX, stage, setStageRaw,

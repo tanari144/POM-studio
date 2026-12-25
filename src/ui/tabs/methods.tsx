@@ -78,9 +78,9 @@ export function methodsMain(s: Studio) {
       </p>
 
       <div className="pom-row" style={{ maxWidth: 'none' }}>
-        <h3 className="pom-h" style={{ margin: 0 }}>
-          Reproduce offline <Info id="code" />
-        </h3>
+        <div className="pom-h" style={{ margin: 0 }}>
+          <h3>Reproduce offline</h3> <Info id="code" />
+        </div>
         <div className="pom-tools">
           <Choice
             value={codeLang}
@@ -91,7 +91,7 @@ export function methodsMain(s: Studio) {
             ]}
           />
           <Btn onClick={onCopy} primary>
-            {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />} {copied ? 'Copied' : 'Copy'}
+            {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />} <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
           </Btn>
           <Btn onClick={onDownloadCode}>
             <Download size={14} aria-hidden /> Download

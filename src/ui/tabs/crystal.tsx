@@ -198,9 +198,9 @@ export function crystalMain(s: Studio) {
   return (
     <>
       <div className="pom-row" style={{ marginTop: 16 }}>
-        <h3 className="pom-h">
-          Crystals <Info id="xPresets" />
-        </h3>
+        <div className="pom-h">
+          <h3>Crystals</h3> <Info id="xPresets" />
+        </div>
       </div>
       <div className="pom-strip">
         {(['Uniaxial', 'Biaxial', 'Isotropic'] as const).map((grp) => (
@@ -234,9 +234,9 @@ export function crystalMain(s: Studio) {
       )}
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          Microscope views <Info id="xViews" />
-        </h3>
+        <div className="pom-h">
+          <h3>Microscope views</h3> <Info id="xViews" />
+        </div>
         <div className="pom-tools">
           <Btn onClick={xtalShowOnChart} disabled={xExt.extinct}>
             <Crosshair size={14} aria-hidden /> Show on chart
@@ -275,9 +275,9 @@ export function crystalMain(s: Studio) {
       </div>
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          What the views tell you <Info id="xInterp" />
-        </h3>
+        <div className="pom-h">
+          <h3>What the views tell you</h3> <Info id="xInterp" />
+        </div>
       </div>
       <dl className="pom-dl">
         {xItems.map((it) => (
@@ -289,9 +289,9 @@ export function crystalMain(s: Studio) {
       </dl>
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          Stage rotation <Info id="xRot" />
-        </h3>
+        <div className="pom-h">
+          <h3>Stage rotation</h3> <Info id="xRot" />
+        </div>
         <div className="pom-tools">
           <Btn onClick={exportRotPNG}>
             <Download size={14} aria-hidden /> PNG

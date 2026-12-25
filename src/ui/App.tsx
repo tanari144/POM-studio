@@ -35,9 +35,32 @@ export default function App() {
         </button>
       </header>
 
-      <nav className="pom-tabs" role="tablist" aria-label="Sections">
+      <nav
+        className="pom-tabs"
+        role="tablist"
+        aria-label="Sections"
+        onKeyDown={(e) => {
+          // Standard tab-bar keys: arrows move between tabs, Home and End jump to the ends.
+          const i = tabs.findIndex((t) => t.id === tab);
+          const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (j === undefined) return;
+          e.preventDefault();
+          const next = tabs[(j + tabs.length) % tabs.length];
+          setTab(next.id);
+          (e.currentTarget.querySelector(`[data-tab="${next.id}"]`) as HTMLElement | null)?.focus();
+        }}
+      >
         {tabs.map((t) => (
-          <button key={t.id} type="button" role="tab" className="pom-tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            className="pom-tab"
+            data-tab={t.id}
+            aria-selected={tab === t.id}
+            tabIndex={tab === t.id ? 0 : -1}
+            onClick={() => setTab(t.id)}
+          >
             {t.label}
           </button>
         ))}
@@ -134,7 +157,7 @@ export default function App() {
               </button>
             </div>
             <p className="pom-p" style={{ margin: '10px 0' }}>
-              The download should have started. If your browser or the hosting page blocked it, {dialog.kind === 'image' ? 'right-click the image and choose “Save image as…”' : 'select the text below and copy it'}.
+              Your download should have started. If it didn’t (some browsers and embedded pages block downloads), {dialog.kind === 'image' ? 'right-click the image, or press and hold it on a phone, and save it' : 'select the text below and copy it'}.
             </p>
             {dialog.kind === 'image' ? (
               <img src={dialog.url} alt={dialog.filename} style={{ display: 'block', maxWidth: '100%', height: 'auto', borderRadius: 8, background: '#fff' }} />

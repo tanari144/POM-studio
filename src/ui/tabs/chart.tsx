@@ -53,9 +53,9 @@ export function chartMain(s: Studio) {
   return (
     <>
       <div className="pom-row" style={{ marginTop: 16 }}>
-        <h3 className="pom-h">
-          Specimens <Info id="specimens" />
-        </h3>
+        <div className="pom-h">
+          <h3>Specimens</h3> <Info id="specimens" />
+        </div>
       </div>
       <div className="pom-strip">
         {groups.map((grp) => (
@@ -94,9 +94,9 @@ export function chartMain(s: Studio) {
       )}
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          {isML ? 'Michel-Lévy chart' : 'Raith–Sørensen chart'} <Info id="chart" />
-        </h3>
+        <div className="pom-h">
+          <h3>{isML ? 'Michel-Lévy chart' : 'Raith–Sørensen chart'}</h3> <Info id="chart" />
+        </div>
         <div className="pom-tools">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
             <Choice
@@ -124,9 +124,9 @@ export function chartMain(s: Studio) {
       <PlotCanvas draw={drawChartFn} width={CHART_W} height={CHART_H} label={`Interference colour chart; selected path difference ${selG} nm at ${selD} µm`} onPointer={onChartPointer} onKeyDown={onChartKey} hover={hoverChart} fit={chartFit} overlay={drawChartTopFn} />
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          Selected point <Info id="selected" />
-        </h3>
+        <div className="pom-h">
+          <h3>Selected point</h3> <Info id="selected" />
+        </div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '18px 32px' }}>
         <div>

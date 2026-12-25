@@ -37,7 +37,7 @@ export function matcherRail(s: Studio) {
       {knownMode === 'd' ? (
         <Slider label="Thickness d" value={knownD} min={0.5} max={100} step={0.5} digits={1} unit="µm" onChange={setKnownD} />
       ) : (
-        <Slider label="Birefringence Δn" value={knownDn} min={0.001} max={0.2} step={0.001} digits={3} onChange={setKnownDn} hint="Quartz, 0.009, calibrates thin-section thickness" />
+        <Slider label="Birefringence Δn" value={knownDn} min={0.001} max={0.2} step={0.001} digits={3} onChange={setKnownDn} hint="Quartz is 0.009, the usual check of thin-section thickness" />
       )}
     </Section>
   );
@@ -45,16 +45,16 @@ export function matcherRail(s: Studio) {
 
 /** Colour → Γ tab: figures and readouts. */
 export function matcherMain(s: Studio) {
-  const { drawMatchFn, fit220, hexToRgb, img, imgCanvasRef, imgName, knownD, knownDn, knownMode, loadImageFile, match, matchColorAt, matchPlate, obsA, obsB, onImagePointer, setObsA, setObsB, setSelD, setSelG, setSlot, setTab, slot } = s;
+  const { drawMatchFn, fit220, hexToRgb, img, imgCanvasRef, imgError, imgName, knownD, knownDn, knownMode, loadImageFile, match, matchColorAt, matchPlate, obsA, obsB, onImagePointer, setObsA, setObsB, setSelD, setSelG, setSlot, setTab, slot } = s;
   return (
     <>
       <div className="pom-row" style={{ marginTop: 16 }}>
-        <h3 className="pom-h">
-          Observed colours <Info id="slots" />
-        </h3>
+        <div className="pom-h">
+          <h3>Observed colours</h3> <Info id="slots" />
+        </div>
       </div>
       <p className="pom-p">
-        Load a crossed-polar micrograph and click a uniform area of a grain. Record A without a plate. If you can, record B on the same spot with the plate inserted where it adds: a second observation usually settles the order.
+        Load a crossed-polar micrograph and click a uniform area of a grain. Record A without a plate. If you can, record B on the same spot with the plate inserted so that it adds (the colour moves up the chart): a second observation usually settles the order.
       </p>
       <div className="pom-tools" style={{ marginBottom: 12 }}>
         <label className="pom-btn" data-primary="true" style={{ cursor: 'pointer' }}>
@@ -75,6 +75,11 @@ export function matcherMain(s: Studio) {
           ]}
         />
       </div>
+      {imgError && (
+        <p className="pom-alert" role="alert">
+          {imgError}
+        </p>
+      )}
       <div
         className="pom-drop"
         onDragOver={(e) => e.preventDefault()}
@@ -146,12 +151,12 @@ export function matcherMain(s: Studio) {
       </div>
 
       <div className="pom-row">
-        <h3 className="pom-h">
-          Candidate retardations <Info id="cands" />
-        </h3>
+        <div className="pom-h">
+          <h3>Candidate retardations</h3> <Info id="cands" />
+        </div>
       </div>
       {!match ? (
-        <p className="pom-p">Set observation A, from a micrograph or a sample colour, to rank candidate path differences.</p>
+        <p className="pom-p">No observation yet. Click a grain in a micrograph or pick a sample colour to set A, and the candidate path differences appear here.</p>
       ) : (
         <>
           <PlotCanvas draw={drawMatchFn} width={CHART_W} height={220} label="Colour difference versus path difference" fit={fit220} />

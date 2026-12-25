@@ -10,7 +10,7 @@
 ![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-blue.svg)
 ![No install needed](https://img.shields.io/badge/install-none-brightgreen.svg)
 
-Designed, developed and maintained by **Sundar Tanari**
+Designed, developed and maintained by **Shyam Sundar Pratap Tanari**
 
 </div>
 
@@ -114,7 +114,7 @@ The tool's permanent address is **https://tanari144.github.io/POM-studio/**. Old
 
 If this tool helps your work, a citation is appreciated (it is not required):
 
-> Tanari, S. (2026). *First-Principles Michel-Lévy & Banded Spherulite POM Studio* (Version 2.2.0) [Software].
+> Tanari, S. S. P. (2026). *First-Principles Michel-Lévy & Banded Spherulite POM Studio* (Version 2.2.0) [Software].
 
 Please also cite the colour model:
 

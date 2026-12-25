@@ -1,9 +1,9 @@
 /**
  * First-Principles Michel-Lévy & Banded Spherulite POM Studio — v2.2.0
- * Designed, developed and maintained by Sundar Tanari.
+ * Designed, developed and maintained by Shyam Sundar Pratap Tanari.
  *
  * SPDX-License-Identifier: CC0-1.0
- * To the extent possible under law, Sundar Tanari has waived all copyright and related or
+ * To the extent possible under law, Shyam Sundar Pratap Tanari has waived all copyright and related or
  * neighbouring rights to this tool: its source code, documentation, and every chart, image,
  * table and script it generates. https://creativecommons.org/publicdomain/zero/1.0/
  * Anyone may use, copy, modify and publish it for any purpose without asking permission.
@@ -35,9 +35,9 @@ export const APP_META = {
   shortTitle: 'Michel-Lévy & Spherulite POM Studio',
   version: '2.2.0',
   year: 2026,
-  author: 'Sundar Tanari',
-  authorCitation: 'Tanari, S.',
-  role: 'Designed, developed and maintained by Sundar Tanari',
+  author: 'Shyam Sundar Pratap Tanari',
+  authorCitation: 'Tanari, S. S. P.',
+  role: 'Designed, developed and maintained by Shyam Sundar Pratap Tanari',
   affiliation: '', // optional, e.g. 'Department of …, University of …'
   contact: '', // optional e-mail or ORCID iD
   url: 'https://tanari144.github.io/POM-studio/', // public URL of the hosted tool

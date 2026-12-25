@@ -1,5 +1,5 @@
 /**
- * First-Principles Michel-Lévy & Banded Spherulite POM Studio — v2.3.0
+ * First-Principles Michel-Lévy & Banded Spherulite POM Studio — v2.3.1
  * Designed, developed and maintained by Shyam Sundar Pratap Tanari.
  *
  * SPDX-License-Identifier: CC0-1.0

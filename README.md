@@ -110,6 +110,31 @@ The whole tool is a single file, [`index.html`](index.html). Download it and dou
 
 The tool's permanent address is **https://tanari144.github.io/POM-studio/**. Old links to `pom_studio_by_sundar.html` still work: that page now forwards visitors to the new address.
 
+## Development
+
+`index.html` is built from the TypeScript source in [`src/`](src); do not edit it by hand. You need [Node.js](https://nodejs.org) 22.12 or newer (an even-numbered release: 22, 24 or 26).
+
+```bash
+npm ci               # install the pinned tools (once)
+npm run build        # rebuild index.html from src/
+npm test             # golden values, physics reference checks, metadata consistency
+npm run test:e2e     # browser tests of the built page (first time: npx playwright install chromium)
+npm run check        # all of the above, plus the type check
+```
+
+| Folder | Contents |
+| --- | --- |
+| `src/engine/` | colour science: CIE data, spectral transmission, encoding, interference order, CIEDE2000 matcher |
+| `src/crystal/`, `src/spherulite/` | single-crystal indicatrix optics and conoscope; banded-spherulite model |
+| `src/data/` | tool metadata and citation, specimen and mineral data, info-button texts |
+| `src/render/` | every figure (canvas), PNG/SVG/CSV export |
+| `src/codegen/` | the Python and MATLAB scripts on the Methods & code tab |
+| `src/ui/` | interface components, stylesheet, app state and one file per tab |
+| `src/index.html` | page template: title, search-engine tags, licence notices |
+| `tests/` | unit tests (Vitest) and browser tests (Playwright) |
+
+The golden-value test compares every calculated colour, order and crystal-optics value with the verified v2.2.0 engine, bit for bit; a change that alters any of them fails it. GitHub Actions runs the same checks on every push.
+
 ## Cite
 
 If this tool helps your work, a citation is appreciated (it is not required):

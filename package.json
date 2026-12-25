@@ -11,6 +11,9 @@
     "url": "https://github.com/tanari144/POM-studio.git"
   },
   "type": "module",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",

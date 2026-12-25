@@ -9,6 +9,8 @@
 //    what GitHub Pages publishes (https://tanari144.github.io/POM-studio/).
 // 4. pom_studio_by_sundar.html, the tool's old file name, becomes a small page that redirects
 //    to the new address, so old links keep working.
+// 5. The icons and README screenshots are copied too, so dist/ holds the whole website
+//    (this is what the optional GitHub Actions deployment publishes).
 // Never edit the built files by hand: edit src/ and rebuild.
 import { build } from 'esbuild';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -16,6 +18,7 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 const OUT_NAME = 'index.html';
 const REDIRECT_NAME = 'pom_studio_by_sundar.html';
 const BUNDLE_MARKER = '/*__APP_BUNDLE__*/';
+const STATIC_FILES = ['favicon.png', 'favicon.svg', 'screenshot-charts.png', 'screenshot-spherulite.png', 'screenshot-crystal.png'];
 
 const result = await build({
   entryPoints: ['src/main.tsx'],
@@ -47,6 +50,7 @@ await writeFile(`dist/${OUT_NAME}`, html);
 await writeFile(OUT_NAME, html);
 await copyFile('src/redirect.html', `dist/${REDIRECT_NAME}`);
 await copyFile('src/redirect.html', REDIRECT_NAME);
+for (const f of STATIC_FILES) await copyFile(f, `dist/${f}`);
 
 const kb = (n) => (n / 1024).toFixed(1) + ' KB';
 console.log(`Built ${OUT_NAME}: ${kb(Buffer.byteLength(html))} (script ${kb(Buffer.byteLength(js))})`);

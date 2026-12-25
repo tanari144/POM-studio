@@ -20,7 +20,6 @@
     "src",
     "tests",
     "scripts",
-    "*.config.ts",
-    "first_principles_michel_levy_spherulite_pom_studio.tsx"
+    "*.config.ts"
   ]
 }

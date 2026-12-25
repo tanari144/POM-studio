@@ -13,8 +13,9 @@ import { Studio } from '../useStudio';
 /** Single crystal tab: settings in the left rail. */
 export function crystalRail(s: Studio) {
   const { flip, gammaSign, NA, nearestExtinction, open, plateOptions, playing, setNA, setPlaying, setShowMela, setShowVib, setXCustomPlate, setXPlateMode, setXPlateSign, setXtal, showMela, showVib, stage, stageTo, updX, xCustomPlate, xEquant, xExt, xInfo, xOrtho, xPlate, xPlateMode, xPlateSign, xtal, xTrace } = s;
-  return (
-    <>
+  return {
+    xtal: (
+      <>
       <Section title="Crystal" info="xtal" open={open.xtal} onToggle={() => flip('xtal')} summary={`${xInfo.label}, d ${xtal.d} µm`}>
         <Choice
           label="Optical class"
@@ -80,6 +81,10 @@ export function crystalRail(s: Studio) {
         <Slider label="Thickness d" info="xD" value={xtal.d} min={0.5} max={1000} step={0.5} digits={1} unit="µm" onChange={(v) => updX('d', v)} />
       </Section>
 
+      </>
+    ),
+    xsec: (
+      <>
       <Section title="Section and stage" info="xView" open={open.xsec} onToggle={() => flip('xsec')} summary={`Stage ${Math.round(stage)}°, tilt ${xtal.tilt}°`}>
         {xtal.cls === 'uniaxial' && (
           <Choice
@@ -163,6 +168,10 @@ export function crystalRail(s: Studio) {
         <Toggle label="Show vibration directions Z′, X′" info="xVib" checked={showVib} onChange={setShowVib} />
       </Section>
 
+      </>
+    ),
+    xplate: (
+      <>
       <Section title="Compensator plate" info="xPlate" open={open.xplate} onToggle={() => flip('xplate')} summary={xPlate ? `${xPlate} nm, γ′ ${xPlateSign > 0 ? 'NE–SW' : 'NW–SE'}` : 'None'}>
         <Pick label="Plate" value={xPlateMode} onChange={setXPlateMode} options={plateOptions} />
         {xPlateMode === 'custom' && <Slider label="Plate retardation" value={xCustomPlate} min={10} max={1500} step={1} unit="nm" onChange={setXCustomPlate} />}
@@ -178,6 +187,10 @@ export function crystalRail(s: Studio) {
         />
       </Section>
 
+      </>
+    ),
+    cono: (
+      <>
       <Section title="Conoscope" info="cono" open={open.cono} onToggle={() => flip('cono')} summary={`NA ${NA.toFixed(2)}`}>
         <Slider label="Numerical aperture" info="NA" value={NA} min={0.3} max={0.95} step={0.01} digits={2} onChange={setNA} />
         <Toggle label="Mark melatopes" info="mela" checked={showMela} onChange={setShowMela} />
@@ -188,15 +201,17 @@ export function crystalRail(s: Studio) {
           </span>
         )}
       </Section>
-    </>
-  );
+      </>
+    )
+  };
 }
 
 /** Single crystal tab: figures and readouts. */
 export function crystalMain(s: Studio) {
   const { activeXtal, drawRotFn, drawXtalFn, exportRotCSV, exportRotPNG, exportXtalPNG, footer, hoverXtal, loadXtal, onRotPointer, onXtalKey, onXtalPointer, rotFit, stage, xEquant, xExt, xFig, xInfo, xItems, xOrtho, xtal, xtalFitF, xtalShowOnChart, xThumbs } = s;
-  return (
-    <>
+  return {
+    presets: (
+      <>
       <div className="pom-row" style={{ marginTop: 16 }}>
         <div className="pom-h">
           <h3>Crystals</h3> <Info id="xPresets" />
@@ -233,6 +248,10 @@ export function crystalMain(s: Studio) {
         </div>
       )}
 
+      </>
+    ),
+    views: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>Microscope views</h3> <Info id="xViews" />
@@ -274,6 +293,10 @@ export function crystalMain(s: Studio) {
         ))}
       </div>
 
+      </>
+    ),
+    interp: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>What the views tell you</h3> <Info id="xInterp" />
@@ -288,6 +311,10 @@ export function crystalMain(s: Studio) {
         ))}
       </dl>
 
+      </>
+    ),
+    rotation: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>Stage rotation</h3> <Info id="xRot" />
@@ -302,6 +329,7 @@ export function crystalMain(s: Studio) {
         </div>
       </div>
       <PlotCanvas draw={drawRotFn} width={CHART_W} height={260 + footerHeight(footer)} label="Grain colour and brightness over one turn of the stage" onPointer={onRotPointer} fit={rotFit} />
-    </>
-  );
+      </>
+    )
+  };
 }

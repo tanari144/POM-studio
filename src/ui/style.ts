@@ -26,6 +26,18 @@ export const STYLE = `
 .pom-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px 0}
 .pom-title{font-family:${DISPLAY};font-size:clamp(19px,2vw,24px);line-height:1.15;font-weight:700;margin:0}
 .pom-by{font-size:12.5px;color:var(--ash);margin:4px 0 0}
+.pom-head{min-width:0}
+.pom-narrow-only{display:none}
+/* phones: title beside the theme button, the short subtitle underneath at full width */
+@media(max-width:620px){
+  .pom-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:start;padding-top:12px}
+  .pom-head{display:contents}
+  .pom-title{font-size:18px;line-height:1.2}
+  .pom-by{grid-column:1/-1;grid-row:2;margin-top:5px}
+  .pom-top>.pom-icon{grid-column:2;grid-row:1}
+  .pom-wide-only{display:none}
+  .pom-narrow-only{display:inline}
+}
 .pom-icon{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
 .pom-icon:hover{background:var(--bench2)}
 .pom-tabs{position:sticky;top:0;z-index:20;display:flex;gap:0;overflow-x:auto;padding:10px 20px;background:var(--field);border-bottom:1px solid var(--rule);scrollbar-width:none}
@@ -58,6 +70,9 @@ export const STYLE = `
 .pom-stage{order:1;padding:6px 20px 30px;min-width:0}
 .pom-rail{order:2;border-top:1px solid var(--rule)}
 .pom-main.one{grid-template-columns:minmax(0,1fr)}
+/* narrow screens: figures and their settings alternate in one column (see App.tsx) */
+.pom-flow{min-width:0}
+.pom-flow>.pom-stage{padding-bottom:20px}
 @media(min-width:1024px){
   .pom-main{grid-template-columns:330px minmax(0,1fr)}
   .pom-rail{order:0;border-top:0;position:sticky;top:var(--tabs-h);align-self:start;max-height:calc(100vh - var(--tabs-h));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}

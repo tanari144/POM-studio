@@ -48,6 +48,17 @@ export function useStudio() {
   const [specimenId, setSpecimenId] = useState<string | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({ chart: true, sph: true, plate: true, match: true, xtal: true, xsec: true, xplate: true, cono: true, engine: false, figure: false });
   const flip = (k: string) => setOpen((o) => ({ ...o, [k]: !o[k] }));
+  // Wide screens (1024 px and up) show the settings column beside the figures; see App.tsx.
+  const WIDE = '(min-width: 1024px)';
+  const [wide, setWide] = useState(() => typeof window === 'undefined' || window.matchMedia(WIDE).matches);
+  useEffect(() => {
+    const m = window.matchMedia(WIDE);
+    const f = () => setWide(m.matches);
+    if (m.addEventListener) m.addEventListener('change', f);
+    else m.addListener(f);
+    f();
+    return () => (m.removeEventListener ? m.removeEventListener('change', f) : m.removeListener(f));
+  }, []);
   const [fontTick, setFontTick] = useState(0); // redraw canvases once the display face has loaded
   useEffect(() => {
     const f = (document as any).fonts;
@@ -380,7 +391,7 @@ export function useStudio() {
       ctx.font = font(700, 12);
       ctx.fillText(k, x + 8, y - 8);
     });
-  }, [img, marks, sampleRad]);
+  }, [img, marks, sampleRad, wide]); // wide: the canvas is a new element after a layout switch
 
   const onImagePointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const c = imgCanvasRef.current;
@@ -768,7 +779,7 @@ export function useStudio() {
   const groups = ['Reference crystals', 'Minerals in thin section', 'Compensator plates'] as const;
 
   return {
-    tab, setTab, eng, setEng, upd, uiTheme, setUiTheme, exportBg, setExportBg, showFooter, setShowFooter,
+    tab, setTab, wide, eng, setEng, upd, uiTheme, setUiTheme, exportBg, setExportBg, showFooter, setShowFooter,
     showCredit, setShowCredit, exportScale, setExportScale, exportCursor, setExportCursor, theme, exportTheme,
     specimenId, setSpecimenId, open, setOpen, flip, fontTick, setFontTick, chartType, setChartType, maxG,
     setMaxG, maxD, setMaxD, maxDn, setMaxDn, selG, setSelG, selD, setSelD, compMode, setCompMode, customPlate,

@@ -7,7 +7,7 @@
 import { expect, test } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { APP_URL, collectErrors, openApp, openTab, paintedCanvases, settle, TABS } from './helpers';
+import { APP_URL, collectErrors, openApp, openTab, paintedCanvases, settle, TABS, VIEWPORTS } from './helpers';
 
 const NEW_ADDRESS = 'https://tanari144.github.io/POM-studio/';
 
@@ -97,4 +97,58 @@ test('the old file name forwards to the new address, keeping ?query and #hash', 
   await page.goto(`${old}?tab=crystal#top`);
   await page.waitForURL(`${NEW_ADDRESS}**`);
   expect(page.url()).toBe(`${NEW_ADDRESS}?tab=crystal#top`);
+});
+
+test('on phones each figure is followed by the settings that change it; the credit stays in the header', async ({ page }) => {
+  await openApp(page, { viewport: 'phone' });
+  await expect(page.locator('.pom-by')).toHaveText('By Shyam Sundar Pratap Tanari, after Sørensen (2013)', { useInnerText: true });
+  await openTab(page, 'Single crystal');
+  // document order is reading and keyboard order: views figure, then the stage controls, then the interpretation
+  const order = await page.evaluate(() => {
+    const at = (el: Element | null | undefined) => (el ? [...document.querySelectorAll('.pom *')].indexOf(el) : -1);
+    const heading = (t: string) => [...document.querySelectorAll('h3')].find((h) => h.textContent?.trim() === t);
+    const section = (t: string) => [...document.querySelectorAll('.pom-sec-t')].find((b) => b.textContent?.includes(t));
+    return {
+      views: at(heading('Microscope views')),
+      stage: at(section('Section and stage')),
+      interp: at(heading('What the views tell you')),
+      engine: at(section('Colour engine'))
+    };
+  });
+  expect(order.views).toBeGreaterThan(-1);
+  expect(order.views).toBeLessThan(order.stage);
+  expect(order.stage).toBeLessThan(order.interp);
+  expect(order.interp).toBeLessThan(order.engine);
+});
+
+test('switching between the wide and narrow layouts keeps settings and redraws the micrograph', async ({ page }) => {
+  await openApp(page);
+  await openTab(page, 'Colour → Γ');
+  // a 40 x 30 px solid image, made in the page
+  const png = await page.evaluate(() => {
+    const c = document.createElement('canvas');
+    c.width = 40;
+    c.height = 30;
+    const g = c.getContext('2d') as CanvasRenderingContext2D;
+    g.fillStyle = '#3191f1';
+    g.fillRect(0, 0, 40, 30);
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  await page.locator('input[type=file]').setInputFiles({ name: 'grain.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+  const painted = () =>
+    page.evaluate(() => {
+      const c = document.querySelector('.pom-drop canvas') as HTMLCanvasElement | null;
+      if (!c || !c.width) return false;
+      const d = c.getContext('2d')!.getImageData(Math.floor(c.width / 2), Math.floor(c.height / 2), 1, 1).data;
+      return d[2] > 200 && d[0] < 80;
+    });
+  await expect.poll(painted).toBe(true);
+  await page.getByRole('slider', { name: 'Sample radius' }).fill('5');
+  await page.setViewportSize(VIEWPORTS.phone);
+  await expect(page.locator('aside.pom-rail')).toHaveCount(0);
+  await expect.poll(painted).toBe(true);
+  await expect(page.getByRole('slider', { name: 'Sample radius' })).toHaveValue('5');
+  await page.setViewportSize(VIEWPORTS.desktop);
+  await expect(page.locator('aside.pom-rail')).toHaveCount(1);
+  await expect.poll(painted).toBe(true);
 });

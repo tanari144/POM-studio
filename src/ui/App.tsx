@@ -14,20 +14,53 @@ import { useStudio } from './useStudio';
 
 // The page layout: header, tabs, wedge and readout, left rail, tab content, footer, dialogs.
 
+/** Groups the narrow-screen order into runs of figure blocks and runs of settings blocks. */
+function flowRuns(phone: string[], general: Record<string, React.ReactNode>) {
+  const runs: { rail: boolean; keys: string[] }[] = [];
+  for (const item of [...phone, ...Object.keys(general).map((k) => '@' + k)]) {
+    const rail = item.startsWith('@');
+    const key = rail ? item.slice(1) : item;
+    const last = runs[runs.length - 1];
+    if (last && last.rail === rail) last.keys.push(key);
+    else runs.push({ rail, keys: [key] });
+  }
+  return runs;
+}
+
 export default function App() {
   const s = useStudio();
-  const { dialog, drawWedgeFn, inspDn, inspected, maxG, selD, selG, selName, setDialog, setSelG, setTab, setUiTheme, tab, tabs, uiTheme } = s;
+  const { dialog, drawWedgeFn, inspDn, inspected, maxG, selD, selG, selName, setDialog, setSelG, setTab, setUiTheme, tab, tabs, uiTheme, wide } = s;
   const enginePanel = renderEnginePanel(s);
   const figurePanel = renderFigurePanel(s);
+
+  // Each tab is split into figure blocks (stage) and settings blocks (rail). Wide screens show the
+  // settings in a column beside the figures. Narrow screens show one column in which each figure is
+  // followed by the settings that change it ('@' marks a settings block), so a phone never has to
+  // scroll past every figure to reach a control.
+  type Layout = { rail: Record<string, React.ReactNode>; stage: Record<string, React.ReactNode>; phone: string[] };
+  const layout: Layout | null =
+    tab === 'chart'
+      ? { rail: { chart: chartRail(s) }, stage: chartMain(s), phone: ['specimens', 'chart', '@chart', 'selected'] }
+      : tab === 'spherulite'
+        ? { rail: spheruliteRail(s), stage: spheruliteMain(s), phone: ['presets', 'image', '@sph', '@plate', 'radial'] }
+        : tab === 'crystal'
+          ? { rail: crystalRail(s), stage: crystalMain(s), phone: ['presets', 'views', '@xsec', '@xplate', '@cono', '@xtal', 'interp', 'rotation'] }
+          : tab === 'matcher'
+            ? { rail: { match: matcherRail(s) }, stage: matcherMain(s), phone: ['observed', '@match', 'candidates'] }
+            : null;
+  // settings that apply to the whole tab come last
+  const general: Record<string, React.ReactNode> = tab === 'matcher' ? { engine: enginePanel } : { engine: enginePanel, figure: figurePanel };
 
   return (
     <div className="pom" data-theme={uiTheme}>
       <style>{STYLE}</style>
       <header className="pom-top">
-        <div style={{ minWidth: 0 }}>
+        <div className="pom-head">
           <h1 className="pom-title">{APP_META.title}</h1>
+          {/* phones get a one-line version that keeps the credit and the colour-model reference */}
           <p className="pom-by">
-            Interference colours computed from first principles, by {APP_META.author}. Colour model after Sørensen (2013).
+            <span className="pom-wide-only">Interference colours computed from first principles, by {APP_META.author}. Colour model after Sørensen (2013).</span>
+            <span className="pom-narrow-only">By {APP_META.author}, after Sørensen (2013)</span>
           </p>
         </div>
         <button type="button" className="pom-icon" aria-label={uiTheme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'} title={uiTheme === 'dark' ? 'Light theme' : 'Dark theme'} onClick={() => setUiTheme(uiTheme === 'dark' ? 'light' : 'dark')}>
@@ -97,37 +130,41 @@ export default function App() {
         </div>
       </div>
 
-      <main className={tab === 'methods' ? 'pom-main one' : 'pom-main'}>
-        {tab !== 'methods' && (
-          <aside className="pom-rail" aria-label="Settings">
-            {tab === 'chart' && chartRail(s)}
-
-            {tab === 'spherulite' && spheruliteRail(s)}
-
-            {tab === 'crystal' && crystalRail(s)}
-
-            {tab === 'matcher' && matcherRail(s)}
-            {enginePanel}
-            {tab !== 'matcher' && figurePanel}
-          </aside>
+      <main className={layout ? 'pom-main' : 'pom-main one'}>
+        {!layout ? (
+          <section className="pom-stage">{methodsMain(s)}</section>
+        ) : wide ? (
+          <>
+            <aside className="pom-rail" aria-label="Settings">
+              {Object.entries({ ...layout.rail, ...general }).map(([k, node]) => (
+                <React.Fragment key={k}>{node}</React.Fragment>
+              ))}
+            </aside>
+            <section className="pom-stage">
+              {Object.entries(layout.stage).map(([k, node]) => (
+                <React.Fragment key={k}>{node}</React.Fragment>
+              ))}
+            </section>
+          </>
+        ) : (
+          <div className="pom-flow">
+            {flowRuns(layout.phone, general).map((run) =>
+              run.rail ? (
+                <div key={run.keys.join()} className="pom-rail">
+                  {run.keys.map((k) => (
+                    <React.Fragment key={k}>{({ ...layout.rail, ...general } as Record<string, React.ReactNode>)[k]}</React.Fragment>
+                  ))}
+                </div>
+              ) : (
+                <div key={run.keys.join()} className="pom-stage">
+                  {run.keys.map((k) => (
+                    <React.Fragment key={k}>{(layout.stage as Record<string, React.ReactNode>)[k]}</React.Fragment>
+                  ))}
+                </div>
+              )
+            )}
+          </div>
         )}
-
-        <section className="pom-stage">
-          {/* ------------------------------ CHARTS ------------------------------ */}
-          {tab === 'chart' && chartMain(s)}
-
-          {/* ------------------------------ SPHERULITE ------------------------------ */}
-          {tab === 'spherulite' && spheruliteMain(s)}
-
-          {/* ------------------------------ SINGLE CRYSTAL ------------------------------ */}
-          {tab === 'crystal' && crystalMain(s)}
-
-          {/* ------------------------------ MATCHER ------------------------------ */}
-          {tab === 'matcher' && matcherMain(s)}
-
-          {/* ------------------------------ METHODS & CODE ------------------------------ */}
-          {tab === 'methods' && methodsMain(s)}
-        </section>
       </main>
 
       <footer className="pom-foot">

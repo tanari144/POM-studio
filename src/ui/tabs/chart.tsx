@@ -50,8 +50,9 @@ export function chartRail(s: Studio) {
 /** Charts tab: figures and readouts. */
 export function chartMain(s: Studio) {
   const { chartFit, chartPlate, chartType, compColor, drawChartFn, drawChartTopFn, drawCurvesFn, exportChartPNG, exportChartSVG, exportCSV, fit300, groups, hoverChart, inspected, isML, loadSpecimen, matchColorAt, maxD, maxG, onChartKey, onChartPointer, selD, selG, setChartType, setSelD, setSelG, setSpecimenId, setSpecimenThickness, specimen, specimenId } = s;
-  return (
-    <>
+  return {
+    specimens: (
+      <>
       <div className="pom-row" style={{ marginTop: 16 }}>
         <div className="pom-h">
           <h3>Specimens</h3> <Info id="specimens" />
@@ -93,6 +94,10 @@ export function chartMain(s: Studio) {
         </div>
       )}
 
+      </>
+    ),
+    chart: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>{isML ? 'Michel-Lévy chart' : 'Raith–Sørensen chart'}</h3> <Info id="chart" />
@@ -123,6 +128,10 @@ export function chartMain(s: Studio) {
       </div>
       <PlotCanvas draw={drawChartFn} width={CHART_W} height={CHART_H} label={`Interference colour chart; selected path difference ${selG} nm at ${selD} µm`} onPointer={onChartPointer} onKeyDown={onChartKey} hover={hoverChart} fit={chartFit} overlay={drawChartTopFn} />
 
+      </>
+    ),
+    selected: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>Selected point</h3> <Info id="selected" />
@@ -159,6 +168,7 @@ export function chartMain(s: Studio) {
         </summary>
         <PlotCanvas draw={drawCurvesFn} width={CHART_W} height={300} label="Linear and display RGB versus path difference" fit={fit300} />
       </details>
-    </>
-  );
+      </>
+    )
+  };
 }

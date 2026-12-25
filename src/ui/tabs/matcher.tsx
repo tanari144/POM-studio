@@ -46,8 +46,9 @@ export function matcherRail(s: Studio) {
 /** Colour → Γ tab: figures and readouts. */
 export function matcherMain(s: Studio) {
   const { drawMatchFn, fit220, hexToRgb, img, imgCanvasRef, imgError, imgName, knownD, knownDn, knownMode, loadImageFile, match, matchColorAt, matchPlate, obsA, obsB, onImagePointer, setObsA, setObsB, setSelD, setSelG, setSlot, setTab, slot } = s;
-  return (
-    <>
+  return {
+    observed: (
+      <>
       <div className="pom-row" style={{ marginTop: 16 }}>
         <div className="pom-h">
           <h3>Observed colours</h3> <Info id="slots" />
@@ -150,6 +151,10 @@ export function matcherMain(s: Studio) {
         })}
       </div>
 
+      </>
+    ),
+    candidates: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>Candidate retardations</h3> <Info id="cands" />
@@ -214,6 +219,7 @@ export function matcherMain(s: Studio) {
           </p>
         </>
       )}
-    </>
-  );
+      </>
+    )
+  };
 }

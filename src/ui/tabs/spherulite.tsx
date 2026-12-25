@@ -12,8 +12,9 @@ import { Studio } from '../useStudio';
 /** Spherulite POM tab: settings in the left rail. */
 export function spheruliteRail(s: Studio) {
   const { flip, open, plateOptions, plateSign, setPlateSign, setSphCustomPlate, setSphPlateMode, sph, sphCustomPlate, sphPlate, sphPlateMode, updSph } = s;
-  return (
-    <>
+  return {
+    sph: (
+      <>
       <Section title="Spherulite" open={open.sph} onToggle={() => flip('sph')} summary={`${sph.sign > 0 ? 'Positive' : 'Negative'}, |Δn| ${sph.dnMax}, P ${sph.pitch} µm`}>
         <Choice
           label="Optical sign"
@@ -45,6 +46,10 @@ export function spheruliteRail(s: Studio) {
           ]}
         />
       </Section>
+      </>
+    ),
+    plate: (
+      <>
       <Section title="Compensator plate" info="plate" open={open.plate} onToggle={() => flip('plate')} summary={sphPlate ? `${sphPlate} nm, γ′ ${plateSign > 0 ? 'NE–SW' : 'NW–SE'}` : 'None'}>
         <Pick label="Plate" value={sphPlateMode} onChange={setSphPlateMode} options={plateOptions} />
         {sphPlateMode === 'custom' && <Slider label="Plate retardation" value={sphCustomPlate} min={10} max={1500} step={1} unit="nm" onChange={setSphCustomPlate} />}
@@ -59,15 +64,17 @@ export function spheruliteRail(s: Studio) {
           ]}
         />
       </Section>
-    </>
-  );
+      </>
+    )
+  };
 }
 
 /** Spherulite POM tab: figures and readouts. */
 export function spheruliteMain(s: Studio) {
   const { activePreset, drawRadialFn, drawRadialTopFn, drawSphFn, drawSphTopFn, exportRadialPNG, exportSphPNG, fitRadial, footer, hoverSph, onSphPointer, probe, probeAz, probeColor, probeR, probeU, setSelD, setSelG, setSph, setTab, setTriplet, sphFit, sphPlate, thumbDraws, triplet } = s;
-  return (
-    <>
+  return {
+    presets: (
+      <>
       <div className="pom-row" style={{ marginTop: 16 }}>
         <div className="pom-h">
           <h3>Presets</h3> <Info id="preset" />
@@ -89,6 +96,10 @@ export function spheruliteMain(s: Studio) {
         ))}
       </div>
 
+      </>
+    ),
+    image: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>Simulated image</h3> <Info id="probe" />
@@ -143,6 +154,10 @@ export function spheruliteMain(s: Studio) {
         </div>
       </div>
 
+      </>
+    ),
+    radial: (
+      <>
       <div className="pom-row">
         <div className="pom-h">
           <h3>Radial profile</h3> <Info id="radial" />
@@ -154,6 +169,7 @@ export function spheruliteMain(s: Studio) {
         </div>
       </div>
       <PlotCanvas draw={drawRadialFn} width={SPH_W} height={300 + footerHeight(footer)} label="Radial path-difference profile and colour strips" fit={fitRadial} overlay={drawRadialTopFn} />
-    </>
-  );
+      </>
+    )
+  };
 }

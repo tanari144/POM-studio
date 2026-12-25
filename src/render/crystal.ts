@@ -213,7 +213,9 @@ export function doubleArrow(ctx: CanvasRenderingContext2D, cx: number, cy: numbe
   const ly = cy + ey + uy * 13;
   ctx.lineWidth = 3;
   ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+  ctx.lineJoin = 'round'; // a miter join draws spikes at the sharp corners of X and ′
   ctx.strokeText(label, lx, ly);
+  ctx.lineJoin = 'miter';
   ctx.fillStyle = '#ffffff';
   ctx.fillText(label, lx, ly);
 }
@@ -251,12 +253,18 @@ export function drawXtalViews(ctx: CanvasRenderingContext2D, W: number, H: numbe
     { at: lay.ortho, text: p.plateNm > 0 ? `Orthoscopic, crossed polars + ${p.plateNm} nm` : 'Orthoscopic, crossed polars' },
     { at: lay.cono, text: `Conoscopic figure, NA ${p.NA.toFixed(2)}` }
   ];
-  titles.forEach((t) => {
+  // On wide layouts the polar icons share the title row; their right edge is measured so a long
+  // title (or a wide display font) is moved right just enough to keep a gap, never over them.
+  ctx.font = font(600, 10);
+  const iconsRight = 12 + (p.plateNm > 0 ? 89 + ctx.measureText('γ′').width : 33 + ctx.measureText('P').width);
+  titles.forEach((t, i) => {
     ctx.fillStyle = T.text;
     ctx.font = titleFont(15);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
-    ctx.fillText(t.text, t.at.cx, t.at.cy - t.at.rad - 15);
+    const half = ctx.measureText(t.text).width / 2;
+    const x = !lay.stacked && i === 0 ? Math.max(t.at.cx, iconsRight + 14 + half) : t.at.cx;
+    ctx.fillText(t.text, x, t.at.cy - t.at.rad - 15);
   });
 
   // ---- orthoscopic grain
@@ -368,10 +376,10 @@ export interface RotationParams {
   footer: FigFooter | null;
 }
 
-export const rotationLayout = (W: number, H: number, footerH: number) => {
+export const rotationLayout = (W: number, H: number, footerH: number, twoLine = false) => {
   const padL = 58;
   const padR = 20;
-  const top = 40;
+  const top = twoLine ? 58 : 40; // two lines: title above, legend below it
   const stripH = 28;
   const plotT = top + stripH + 14;
   const plotB = H - footerH - 40;
@@ -392,17 +400,25 @@ export function rotationCurve(q: RotationParams, o: OrthoState) {
 export function drawRotation(ctx: CanvasRenderingContext2D, W: number, H: number, scale: number, q: RotationParams) {
   const T = q.theme;
   const fh = footerHeight(q.footer);
-  const L = rotationLayout(W, H, fh);
   const o = orthoState(q.xtal);
   const ext = extinctionInfo(q.xtal, o);
   const Yof = rotationCurve(q, o);
+  const title = 'One turn of the stage: grain colour and brightness';
+  const legExt = ext.extinct ? 'dark at every stage angle' : 'dashed: extinction';
+  const legLen = !ext.extinct && q.xtal.shape !== 'hexagon' && q.xtal.shape !== 'square' ? 'dotted: length E–W   ' : '';
+  ctx.font = titleFont(15);
+  const titleW = ctx.measureText(title).width;
+  ctx.font = font(500, 11);
+  const legendW = ctx.measureText(legLen + legExt).width;
+  const L0 = rotationLayout(W, H, fh);
+  const L = rotationLayout(W, H, fh, L0.padL + titleW + 24 > L0.padL + L0.plotW - legendW);
   ctx.fillStyle = T.bg;
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = T.text;
   ctx.font = titleFont(15);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'bottom';
-  ctx.fillText('One turn of the stage: grain colour and brightness', L.padL, L.top - 10);
+  ctx.fillText(title, L.padL, L.top === L0.top ? L.top - 10 : L.top - 28);
   const xOf = (deg: number) => L.padL + (deg / 360) * L.plotW;
   // colour strip
   const tmp = [0, 0, 0];
@@ -501,12 +517,11 @@ export function drawRotation(ctx: CanvasRenderingContext2D, W: number, H: number
   ctx.textAlign = 'right';
   const lx = L.padL + L.plotW;
   ctx.fillStyle = T.faint;
-  const legExt = ext.extinct ? 'dark at every stage angle' : 'dashed: extinction';
   ctx.fillText(legExt, lx, L.top - 10);
-  if (!ext.extinct && q.xtal.shape !== 'hexagon' && q.xtal.shape !== 'square') {
+  if (legLen) {
     const w = ctx.measureText(legExt).width;
     ctx.fillStyle = T.addCol;
-    ctx.fillText('dotted: length E–W   ', lx - w, L.top - 10);
+    ctx.fillText(legLen, lx - w, L.top - 10);
   }
   // curve
   ctx.strokeStyle = T.text;

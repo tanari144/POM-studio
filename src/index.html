@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  First-Principles Michel-Lévy & Banded Spherulite POM Studio, version 2.2.0
+  Designed, developed and maintained by Sundar Tanari.
+  SPDX-License-Identifier: CC0-1.0
+  To the extent possible under law, Sundar Tanari has waived all copyright and related or neighbouring
+  rights to this tool and everything it generates. https://creativecommons.org/publicdomain/zero/1.0/
+  Citation is appreciated but not required.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michel-Lévy Chart, Interference Figures &amp; Spherulite POM Simulator | POM Studio</title>
+<meta name="description" content="Free interactive Michel-Lévy interference colour chart, single-crystal extinction and conoscopic interference figures, Raith–Sørensen chart and banded spherulite polarised-light microscopy simulator, computed from first principles. By Sundar Tanari.">
+<meta name="keywords" content="Michel-Lévy chart, Michel-Levy interference colour chart, interference color chart, birefringence calculator, retardation, polarised light microscopy, polarized optical microscopy, POM, optical mineralogy, thin section, banded spherulite simulator, Raith-Sørensen chart, compensator plate, first-order red plate, conoscopic interference figure, optic axis figure, acute bisectrix figure, isogyre, melatope, optic sign, 2V, extinction angle, sign of elongation, single crystal, uniaxial, biaxial">
+<meta name="author" content="Sundar Tanari">
+<meta name="robots" content="index, follow">
+<meta name="copyright" content="CC0 1.0 public domain dedication by Sundar Tanari">
+<meta name="theme-color" content="#141414">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Ccircle cx="32" cy="32" r="31" fill="#141414"/%3E%3Ccircle cx="32" cy="32" r="27" fill="#3191F1"/%3E%3Ccircle cx="32" cy="32" r="21" fill="#5600A3"/%3E%3Ccircle cx="32" cy="32" r="15" fill="#F2B530"/%3E%3Ccircle cx="32" cy="32" r="9" fill="#FFF7EF"/%3E%3Cpath d="M32 3v58M3 32h58" stroke="#141414" stroke-width="7"/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark light">
+<link rel="license" href="https://creativecommons.org/publicdomain/zero/1.0/">
+<link rel="canonical" href="https://pratap144.github.io/POM-studio-by-sundar/pom_studio_by_sundar.html">
+<meta property="og:url" content="https://pratap144.github.io/POM-studio-by-sundar/pom_studio_by_sundar.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Michel-Lévy Chart, Interference Figures &amp; Spherulite POM Simulator | POM Studio">
+<meta property="og:description" content="Free interactive Michel-Lévy interference colour chart, single-crystal extinction and conoscopic interference figures, Raith–Sørensen chart and banded spherulite polarised-light microscopy simulator, computed from first principles. By Sundar Tanari.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Michel-Lévy Chart, Interference Figures &amp; Spherulite POM Simulator | POM Studio">
+<meta name="twitter:description" content="Free interactive Michel-Lévy interference colour chart, single-crystal extinction and conoscopic interference figures, Raith–Sørensen chart and banded spherulite polarised-light microscopy simulator, computed from first principles. By Sundar Tanari.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "First-Principles Michel-Lévy & Banded Spherulite POM Studio", "alternateName": ["POM Studio", "Michel-Lévy interference colour chart calculator"], "description": "Free interactive Michel-Lévy interference colour chart, single-crystal extinction and conoscopic interference figures, Raith–Sørensen chart and banded spherulite polarised-light microscopy simulator, computed from first principles. By Sundar Tanari.", "softwareVersion": "2.2.0", "applicationCategory": "EducationalApplication", "applicationSubCategory": "Optical mineralogy, polarised light microscopy", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Sundar Tanari"}, "maintainer": {"@type": "Person", "name": "Sundar Tanari"}, "url": "https://pratap144.github.io/POM-studio-by-sundar/pom_studio_by_sundar.html", "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "Michel-Lévy chart, interference colour chart, birefringence, retardation, polarised light microscopy, optical mineralogy, banded spherulite, Raith-Sørensen chart, thin section, compensator plate, conoscopic interference figure, optic sign, 2V, extinction angle, sign of elongation", "featureList": ["Calculated Michel-Lévy interference colour chart", "Raith–Sørensen birefringence–thickness chart", "Banded spherulite polarised-light simulation with compensator plates", "Single-crystal simulation: rotating-stage extinction, sign of elongation, and uniaxial and biaxial conoscopic interference figures with optic sign and 2V", "Colour-to-retardation matching from micrographs", "Reference crystal and mineral specimen library", "PNG, SVG and CSV export; Python and MATLAB scripts"], "citation": "Sørensen, B.E. (2013). A revised Michel-Lévy interference colour chart based on first-principles calculations. Eur. J. Mineral. 25, 5–10."}</script>
+<style>html,body{margin:0;background:#141414;color:#f2f2f2}
+#root>.pre{max-width:70ch;margin:0 auto;padding:32px 20px;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#root>.pre h1{font:700 28px/1.2 "Old Standard TT",Georgia,serif}#root>.pre a{color:inherit}</style>
+</head>
+<body>
+<div id="root">
+<div class="pre">
+<h1>First-Principles Michel-Lévy &amp; Banded Spherulite POM Studio</h1>
+<p>A free, interactive Michel-Lévy interference colour chart and polarised-light microscopy (POM) simulator. Interference colours are calculated from first principles, from spectral transmission and the CIE 1931 colour-matching functions, following Sørensen (2013), rather than painted by hand.</p>
+<ul>
+<li>Calculated Michel-Lévy chart and Raith–Sørensen chart: read path difference (retardation), birefringence, thickness and interference order.</li>
+<li>Specimen library of reference crystals and minerals: quartz, calcite, sapphire, magnesium fluoride, rutile, ice, fluorite, gypsum, olivine, muscovite and zircon.</li>
+<li>Single-crystal module: extinction angle and sign of elongation on a rotating stage, and calculated conoscopic interference figures (optic-axis, acute-bisectrix and flash figures) for uniaxial and biaxial crystals such as calcite, quartz, sapphire, muscovite, aragonite and gypsum, with optic sign and 2V.</li>
+<li>Banded spherulite simulator with first-order red and quarter-wave compensator plates, optical sign and lamellar twist.</li>
+<li>Colour-to-retardation matching from your own micrographs.</li>
+<li>Export of PNG and SVG figures, colour tables, and Python or MATLAB scripts.</li>
+</ul>
+<p>Designed, developed and maintained by Sundar Tanari. Public domain (CC0 1.0). Colour model: Sørensen, B.E. (2013), Eur. J. Mineral. 25, 5–10.</p>
+<noscript><p><strong>This tool needs JavaScript to run.</strong> Please enable it in your browser.</p></noscript>
+</div>
+</div>
+<script>/*__APP_BUNDLE__*/</script>
+<!--
+THIRD-PARTY SOFTWARE BUNDLED IN THIS FILE (not covered by the CC0 dedication)
+
+Preact 10.24.3 - MIT License - Copyright (c) 2015-present Jason Miller
+lucide-react 0.383.0 (icons) - ISC License
+  Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+  All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+Old Standard TT typeface by Alexey Kryukov - SIL Open Font License 1.1 - loaded from Google Fonts at run
+  time, not bundled; the page falls back to a system serif if it cannot be loaded.
+
+MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions: The above copyright notice
+and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+ISC License: Permission to use, copy, modify, and/or distribute this software for any purpose with
+or without fee is hereby granted, provided that the above copyright notice and this permission
+notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL
+WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
+OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+-->
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "pom-studio",
+  "version": "2.2.0",
+  "private": true,
+  "description": "First-Principles Michel-Lévy & Banded Spherulite POM Studio: a single-file, offline polarised-light microscopy simulator.",
+  "author": "Shyam Sundar Pratap Tanari",
+  "license": "CC0-1.0",
+  "homepage": "https://tanari144.github.io/POM-studio/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tanari144/POM-studio.git"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "0.383.0",
+    "preact": "10.24.3"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "esbuild": "0.23.1",
+    "react": "18.3.1",
+    "typescript": "5.4.5"
+  }
+}

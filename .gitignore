@@ -1,2 +1,11 @@
 # macOS Finder metadata
 .DS_Store
+
+# Node.js: installed packages and build output (rebuilt by `npm run build`)
+node_modules/
+dist/
+
+# Test output
+test-results/
+playwright-report/
+coverage/

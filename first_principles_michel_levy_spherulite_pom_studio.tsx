@@ -40,7 +40,7 @@ export const APP_META = {
   role: 'Designed, developed and maintained by Sundar Tanari',
   affiliation: '', // optional, e.g. 'Department of …, University of …'
   contact: '', // optional e-mail or ORCID iD
-  url: 'https://pratap144.github.io/POM-studio-by-sundar/pom_studio_by_sundar.html', // public URL of the hosted tool
+  url: 'https://tanari144.github.io/POM-studio/', // public URL of the hosted tool
   doi: '', // e.g. a Zenodo DOI for this version
   license: 'CC0 1.0 (public domain dedication)',
   licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',

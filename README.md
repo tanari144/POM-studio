@@ -4,7 +4,7 @@
 
 **Interference colours in polarised-light microscopy, computed from spectra, not painted.**
 
-[![Open the tool](https://img.shields.io/badge/Open%20the%20tool-live%20in%20your%20browser-141414?style=for-the-badge)](https://pratap144.github.io/POM-studio-by-sundar/pom_studio_by_sundar.html)
+[![Open the tool](https://img.shields.io/badge/Open%20the%20tool-live%20in%20your%20browser-141414?style=for-the-badge)](https://tanari144.github.io/POM-studio/)
 
 [![Licence: CC0 1.0](https://img.shields.io/badge/licence-CC0%201.0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 ![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-blue.svg)
@@ -106,7 +106,9 @@ The engine was checked against full Jones calculus and the analytic extraordinar
 
 ## Run it yourself
 
-The whole tool is a single file, [`pom_studio_by_sundar.html`](pom_studio_by_sundar.html). Download it and double-click to open it in any modern browser; it works offline, apart from loading the heading typeface, for which it falls back to a system serif.
+The whole tool is a single file, [`index.html`](index.html). Download it and double-click to open it in any modern browser; it works offline, apart from loading the heading typeface, for which it falls back to a system serif.
+
+The tool's permanent address is **https://tanari144.github.io/POM-studio/**. Old links to `pom_studio_by_sundar.html` still work: that page now forwards visitors to the new address.
 
 ## Cite
 

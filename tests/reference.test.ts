@@ -242,13 +242,47 @@ describe('uniaxial conoscope: Γ(θ) equals the analytic extraordinary index', (
   });
 });
 
+describe('crystal presets agree with published data (sources in src/crystal/presets.ts)', () => {
+  const near = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;
+
+  it('calcite rhomb: the optic axis is 44.6° from the cleavage normal (tan ρ = c / 2√3a, Effenberger et al. 1981)', () => {
+    const rho = (Math.atan(17.061 / (2 * Math.sqrt(3) * 4.9896)) * 180) / Math.PI;
+    expect(rho.toFixed(2)).toBe('44.63');
+    expect(near(preset('calcite-rhomb').tilt, rho, 0.05)).toBe(true);
+  });
+
+  it('gypsum (010) flake: indices within 0.0006 of the Handbook (1.521, 1.523, 1.530), 2V within 1° of 58°, Z∧c = 52°', () => {
+    const p = preset('gypsum-010');
+    [p.n1, p.n2, p.n3].forEach((n, i) => expect(near(n, [1.521, 1.523, 1.53][i], 0.0006)).toBe(true));
+    expect(near(opticInfo(presetParams(p)).twoV, 58, 1)).toBe(true);
+    expect(p.view).toBe('on'); // Y = b is normal to the (010) flake, so the flake contains X and Z
+    expect(p.lengthDeg).toBe(52);
+  });
+
+  it('barite: indices round to 1.636, 1.637, 1.648 and 2V lies in the measured 36–40°', () => {
+    const p = preset('barite-bxa');
+    expect([p.n1, p.n2, p.n3].map((n) => n.toFixed(3))).toEqual(['1.636', '1.637', '1.648']);
+    const v = opticInfo(presetParams(p)).twoV;
+    expect(v >= 36 && v <= 40).toBe(true);
+  });
+
+  it.each(['olivine-oa', 'olivine-001'])('%s (Fo≈90): nα 1.654, nγ 1.691 (±0.001), nβ 1.670–1.6725, 2Vz 87–89°', (id) => {
+    const p = preset(id);
+    expect(near(p.n1, 1.654, 0.001) && near(p.n3, 1.691, 0.001)).toBe(true);
+    expect(p.n2 >= 1.67 && p.n2 <= 1.6725).toBe(true);
+    const info = opticInfo(presetParams(p));
+    expect(info.sign).toBe(1);
+    expect(info.twoV >= 87 && info.twoV <= 89).toBe(true);
+  });
+});
+
 describe('biaxial optic angle', () => {
   it.each([
     ['muscovite-flake', -1, 44.8],
     ['aragonite-basal', -1, 19.3],
-    ['barite-bxa', 1, 33.7],
+    ['barite-bxa', 1, 37.1],
     ['gypsum-010', 1, 57.6],
-    ['olivine-001', 1, 88.0]
+    ['olivine-001', 1, 87.9]
   ])('%s: sign %i, 2V = %f°', (id, sign, twoV) => {
     const info = opticInfo(presetParams(preset(id)));
     expect(info.sign).toBe(sign);

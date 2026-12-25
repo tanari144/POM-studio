@@ -3,6 +3,16 @@ import { XtalParams } from './optics';
 // ----------------------------------------------------------------------------
 // Gold-standard single crystals. Nominal indices near 589 nm from standard optical-mineralogy tables;
 // natural crystals vary with composition, so verify against your own reference for quantitative work.
+// Checked (December 2026) against Anthony et al., Handbook of Mineralogy (HOM), and Fleischer, Wilcox &
+// Matzko (1984), USGS Bulletin 1627:
+//   calcite rhomb tilt 44.6°: angle between c and the {10-14} cleavage normal, tan ρ = c/(2√3 a) with
+//     a 4.9896, c 17.0610 Å (Effenberger et al. 1981) gives 44.63°;
+//   gypsum: HOM α 1.521, β 1.523, γ 1.530, 2V 58° (+), Y = b, Z∧c = 52° (from the morphological c axis);
+//   barite: HOM and USGS α 1.636, β 1.637, γ 1.648, 2V 36–40° (USGS 37°). Those rounded indices give
+//     2V 33.7°, so nβ = 1.6372 (still 1.637 to three decimals) reproduces the measured 2V;
+//   olivine Fo90: α 1.654, γ 1.691 (straight line between HOM forsterite and fayalite; USGS Fo88 and
+//     Fo93 samples agree within 0.001), and nβ = 1.6715 (USGS Fo93 1.664, Fo88 1.674; Berg & Morse 1981
+//     1.6724) chosen for the measured 2Vz ≈ 88° (USGS Fo93 87°, Fo88 89°).
 // ----------------------------------------------------------------------------
 export interface XtalPreset extends XtalParams {
   id: string;
@@ -76,8 +86,8 @@ export const XTAL_PRESETS: XtalPreset[] = [
   },
   {
     id: 'barite-bxa', name: 'Barite', section: 'section ⊥ Bxa, 30 µm', formula: 'BaSO₄', system: 'orthorhombic', group: 'Biaxial',
-    ...B(1.636, 1.637, 1.648), d: 30, view: 'bxa', tilt: 0, tiltAz: 0, shape: 'square', lengthDeg: 0, rim: 0, stage: 45,
-    note: 'Positive with a small 2V (about 34°). Compare its Bxa figure with aragonite’s: with the plate inserted, the colours between the melatopes swap with the optic sign.'
+    ...B(1.636, 1.6372, 1.648), d: 30, view: 'bxa', tilt: 0, tiltAz: 0, shape: 'square', lengthDeg: 0, rim: 0, stage: 45,
+    note: 'Positive with a small 2V (about 37°). Compare its Bxa figure with aragonite’s: with the plate inserted, the colours between the melatopes swap with the optic sign.'
   },
   {
     id: 'gypsum-010', name: 'Gypsum', section: '(010) cleavage flake, 58 µm', formula: 'CaSO₄·2H₂O', system: 'monoclinic', group: 'Biaxial',
@@ -86,13 +96,13 @@ export const XTAL_PRESETS: XtalPreset[] = [
   },
   {
     id: 'olivine-oa', name: 'Olivine', section: 'section ⊥ optic axis, 30 µm', formula: '(Mg,Fe)₂SiO₄, Fo≈90', system: 'orthorhombic', group: 'Biaxial',
-    ...B(1.651, 1.669, 1.689), d: 30, view: 'oa', tilt: 0, tiltAz: 0, shape: 'hexagon', lengthDeg: 0, rim: 0, stage: 45,
+    ...B(1.654, 1.6715, 1.691), d: 30, view: 'oa', tilt: 0, tiltAz: 0, shape: 'hexagon', lengthDeg: 0, rim: 0, stage: 45,
     note: '2V is close to 90°, so the optic-axis figure is a single, nearly straight isogyre that swings through the field as the stage turns. The grain itself stays almost dark.'
   },
   {
     id: 'olivine-001', name: 'Olivine', section: 'section ∥ X and Z, 30 µm', formula: '(Mg,Fe)₂SiO₄, Fo≈90', system: 'orthorhombic', group: 'Biaxial',
-    ...B(1.651, 1.669, 1.689), d: 30, view: 'on', tilt: 0, tiltAz: 0, shape: 'hexagon', lengthDeg: 0, rim: 0, stage: 30,
-    note: 'The section of maximum birefringence (it contains X and Z): upper second-order colours, as on Sørensen’s test chart, and an optic-normal flash figure. Measure Δn = nγ − nα on grains like this one.'
+    ...B(1.654, 1.6715, 1.691), d: 30, view: 'on', tilt: 0, tiltAz: 0, shape: 'hexagon', lengthDeg: 0, rim: 0, stage: 30,
+    note: 'The section of maximum birefringence (it contains X and Z): Γ ≈ 1110 nm, at the boundary of the second and third orders, and an optic-normal flash figure. Measure Δn = nγ − nα on grains like this one.'
   },
   {
     id: 'fluorite', name: 'Fluorite', section: 'any section, 30 µm', formula: 'CaF₂', system: 'cubic', group: 'Isotropic',

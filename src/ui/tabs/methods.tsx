@@ -57,7 +57,7 @@ export function methodsMain(s: Studio) {
         <li>Compensator plates are treated as dispersion-free.</li>
         <li>Spherulites are radially symmetric with fibrils in the section plane; tilt and overlap are ignored.</li>
         <li>Single crystals: optical activity is ignored (a thick basal quartz plate shows colour at the centre of its figure instead of a black cross), as are dispersion of the optic axes (r &lt; v, r &gt; v) and reflection losses at oblique incidence. The conoscope uses the plane-parallel-plate path difference with the wave normal refracted at nβ (nω) and projects vibration directions onto the stage. Path differences above 20 000 nm are shown as high-order white.</li>
-        <li>Specimen constants are nominal handbook values near 589 nm; natural minerals vary with composition.</li>
+        <li>Specimen constants are nominal handbook values near 589 nm; natural minerals vary with composition. Crystal presets follow the Handbook of Mineralogy (Anthony et al.) and USGS Bulletin 1627 (Fleischer et al. 1984); where rounded indices disagree with the measured 2V (barite, olivine), nβ is set within rounding to reproduce it.</li>
         <li>Screens differ; the chart is exact only on a calibrated display.</li>
       </ul>
 

@@ -131,7 +131,16 @@ export function computeGolden(m: any) {
   // ---- 8. Single-crystal optics for every preset (and a tilted variant)
   const nameAt = (g: number) => m.colourName(rgbAt(g), g);
   const NA = 0.85;
-  const crystals = m.XTAL_PRESETS.flatMap((pr: any) => {
+  // The fixture was made with the v2.2.0 preset indices. Barite and olivine were corrected later (see
+  // src/crystal/presets.ts), so their v2.2.0 values are restored here: this test checks the engine,
+  // and the preset data are checked against references in tests/reference.test.ts.
+  const V220: Record<string, [number, number, number]> = {
+    'barite-bxa': [1.636, 1.637, 1.648],
+    'olivine-oa': [1.651, 1.669, 1.689],
+    'olivine-001': [1.651, 1.669, 1.689]
+  };
+  const presets = m.XTAL_PRESETS.map((pr: any) => (V220[pr.id] ? { ...pr, n1: V220[pr.id][0], n2: V220[pr.id][1], n3: V220[pr.id][2] } : pr));
+  const crystals = presets.flatMap((pr: any) => {
     const base = m.presetParams(pr);
     const variants = [
       { label: 'preset', p: base, stage: pr.stage },

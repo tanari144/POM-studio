@@ -3771,6 +3771,7 @@ const STYLE = `
 .pom-prose p,.pom-prose li{color:var(--ash);margin:0 0 10px}
 .pom-prose ul,.pom-prose ol{padding-left:20px;margin:0 0 10px}
 .pom-prose em.eq{font-family:${DISPLAY};color:var(--ink);font-size:16px;white-space:nowrap}
+@media(max-width:620px){.pom-prose em.eq-wrap{white-space:normal}.pom-prose em.eq-wrap>span{white-space:nowrap}}
 .pom-code{background:var(--bench);border-radius:10px;padding:14px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:auto;max-height:440px;margin:0;color:var(--ink)}
 .pom-shade{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.74);display:flex;align-items:center;justify-content:center;padding:16px}
 .pom-dialog{background:var(--bench);border:1px solid var(--rule);border-radius:14px;width:100%;max-width:920px;max-height:90vh;overflow:auto;padding:18px}
@@ -6034,7 +6035,7 @@ export default function App() {
 
               <h3>Compensators and spherulites</h3>
               <p>
-                With a plate of retardation Γp at 45° and a crystal whose slow axis is at angle α, the crossed-polar transmission is exactly <em className="eq">(1 − u²) sin²(πΓp/λ) + ½u(u + 1) sin²(π(Γp + Γ)/λ) + ½u(u − 1) sin²(π(Γp − Γ)/λ)</em>, with <em className="eq">u = sin 2α</em>. In a spherulite the slow axis is radial or tangential, so u = ±sin 2θ at azimuth θ, and three spectra per radius give the whole image, including the dark or tinted cross.
+                With a plate of retardation Γp at 45° and a crystal whose slow axis is at angle α, the crossed-polar transmission is exactly <em className="eq eq-wrap"><span>(1 − u²) sin²(πΓp/λ)</span> + <span>½u(u + 1) sin²(π(Γp + Γ)/λ)</span> + <span>½u(u − 1) sin²(π(Γp − Γ)/λ)</span></em>, with <em className="eq">u = sin 2α</em>. In a spherulite the slow axis is radial or tangential, so u = ±sin 2θ at azimuth θ, and three spectra per radius give the whole image, including the dark or tinted cross.
               </p>
               <p>
                 Banding is modelled as lamellae twisting about the radius: <em className="eq">Δn(r) = s [Δn edge · sin²ψ + Δn flat · cos²ψ]</em>, with <em className="eq">ψ = πr/P + ψ₀</em>. A negative flat-on value reverses the local sign, so addition and subtraction colours swap between neighbouring bands.

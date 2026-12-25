@@ -5,7 +5,7 @@
  * (a module namespace: colour engine, spherulite and single-crystal optics) and returns
  * plain JSON. tests/fixtures/golden-v2.2.0.json was produced by running this on the
  * original v2.2.0 source; tests/golden.test.ts runs it on the current source and requires
- * the same numbers bit for bit. Any change to a calculated colour, order, matcher result
+ * the same results (colours and text exactly, numbers to 10 significant digits). Any change to a calculated colour, order, matcher result
  * or crystal-optics value therefore fails the test.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */

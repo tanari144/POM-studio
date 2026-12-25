@@ -1,6 +1,6 @@
 /**
  * Readable reference checks of the physics, one fact per test.
- * tests/golden.test.ts guards every number bit for bit; this file states *why* the numbers are right:
+ * tests/golden.test.ts guards every number and colour against v2.2.0; this file states *why* the numbers are right:
  * published quality-control colours, textbook relations and independent calculations
  * (explicit Jones matrices, analytic uniaxial indices, a numerical optic-axis search).
  */

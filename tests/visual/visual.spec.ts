@@ -6,7 +6,7 @@
  *
  * Screenshots live in tests/visual/__screenshots__/<platform>/ and are not committed:
  * fonts differ between operating systems, and the calculated colours are already
- * guarded bit for bit by the golden-value unit tests.
+ * guarded by the golden-value unit tests.
  */
 import { expect, test } from '@playwright/test';
 import { openApp, openTab, settle, TABS } from '../e2e/helpers';

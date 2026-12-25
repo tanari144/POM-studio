@@ -133,7 +133,7 @@ npm run check        # all of the above, plus the type check
 | `src/index.html` | page template: title, search-engine tags, licence notices |
 | `tests/` | unit tests (Vitest) and browser tests (Playwright) |
 
-The golden-value test compares every calculated colour, order and crystal-optics value with the verified v2.2.0 engine, bit for bit; a change that alters any of them fails it. GitHub Actions runs the same checks on every push.
+The golden-value test compares every calculated colour, order and crystal-optics value with the verified v2.2.0 engine: every colour and text must be identical and every number must agree to 10 significant digits, so a change that alters any of them fails it. GitHub Actions runs the same checks on every push.
 
 ## Cite
 
